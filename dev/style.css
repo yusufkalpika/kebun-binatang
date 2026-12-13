@@ -1,0 +1,92 @@
+:root{--bg:rgba(14,22,40,.82);--line:rgba(255,255,255,.16);--fg:#f2f5ff;--muted:#b9c6de;--accent:#ffd166;--go:#3ddc97;--font:"Nunito",ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0a1020;overflow:hidden;overscroll-behavior:none}
+body{font:400 15px/1.4 var(--font);color:var(--fg);touch-action:none;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#loading{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:#0a1020;color:var(--muted);font-size:18px;z-index:60;transition:opacity .6s}
+#loading.hide{opacity:0;pointer-events:none}
+button{font:inherit;color:var(--fg);cursor:pointer;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.14);border-radius:14px;padding:6px 10px;transition:transform .12s,background .15s}
+button:active{transform:scale(.94)}
+button:focus-visible,a:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+kbd{display:inline-block;min-width:20px;padding:0 5px;margin:0 1px;border-radius:6px;background:rgba(255,255,255,.14);font:700 12px/20px var(--font);text-align:center}
+
+#hud{position:fixed;left:14px;top:12px;z-index:5;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.55)}
+.spd{display:flex;align-items:baseline;gap:6px}
+.spd b{font-size:44px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums}
+.spd small{font-size:14px;color:#e6eeff}
+#hud .sub{font-weight:700;font-size:15px;color:var(--accent)}
+#topbar{position:fixed;top:12px;right:12px;z-index:12;display:flex;gap:8px}
+.chip{display:grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:999px;background:var(--bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:18px}
+a.chip{touch-action:manipulation;pointer-events:auto}
+.chip.off{opacity:.45}
+
+#toast{position:fixed;left:50%;bottom:calc(220px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:20;background:var(--bg);border:1px solid var(--line);padding:8px 16px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+#card{position:fixed;left:50%;top:70px;z-index:15;display:flex;gap:12px;align-items:center;width:min(440px,calc(100vw - 24px));padding:12px 16px;border-radius:22px;background:rgba(255,250,235,.96);color:#2b2416;box-shadow:0 10px 30px rgba(0,0,0,.3);border:3px solid var(--accent);transform:translate(-50%,-160%);opacity:0;transition:transform .45s cubic-bezier(.2,1.4,.4,1),opacity .3s}
+#card.show{transform:translate(-50%,0);opacity:1}
+#card .ce{font-size:62px;line-height:1;flex:none}
+#card b{font-size:26px;font-weight:800}
+#card #cardNew{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#3ddc97;color:#08321f;font-weight:800;font-size:13px;vertical-align:middle}
+#card #cardNew[hidden]{display:none}
+#card p{margin:2px 0 0;font-size:15px;line-height:1.35}
+
+#touchUI{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:space-between;align-items:flex-end;padding:0 16px max(16px,env(safe-area-inset-bottom));pointer-events:none}
+#touchUI .tl,#touchUI .tr{display:flex;gap:12px;align-items:flex-end;pointer-events:auto}
+#touchUI .tl button{width:70px;height:70px;border-radius:50%;font-size:28px;padding:0;background:rgba(14,22,40,.6);border:2px solid rgba(255,255,255,.35);touch-action:none}
+#touchUI .tl button.down{background:rgba(255,209,102,.45);border-color:var(--accent)}
+#joy{position:relative;width:190px;height:190px;display:grid;place-items:center;touch-action:none}
+#joyBase{position:relative;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(14,22,40,.35) 0%,rgba(14,22,40,.6) 100%);border:2px solid rgba(255,255,255,.4);box-shadow:inset 0 0 18px rgba(0,0,0,.35);touch-action:none}
+#joyBase .jm{position:absolute;font-style:normal;font-size:13px;color:rgba(255,255,255,.55);pointer-events:none}
+#joyBase .up{top:6px;left:50%;transform:translateX(-50%)}#joyBase .dn{bottom:6px;left:50%;transform:translateX(-50%)}
+#joyBase .lf{left:8px;top:50%;transform:translateY(-50%)}#joyBase .rt{right:8px;top:50%;transform:translateY(-50%)}
+#joyKnob{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 4px 12px rgba(0,0,0,.35);pointer-events:none}
+#joy.on #joyKnob{background:rgba(255,209,102,.9)}
+.gearBtn{--r:108px;position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;padding:0;font:800 17px/1 var(--font);color:#fff;background:rgba(14,22,40,.66);border:2px solid rgba(255,255,255,.45);touch-action:none;z-index:2;transform:rotate(var(--a)) translate(var(--r)) rotate(calc(-1 * var(--a)))}
+.gearBtn:active{transform:rotate(var(--a)) translate(var(--r)) rotate(calc(-1 * var(--a))) scale(.92)}
+.gearBtn.on{background:#ffd166;color:#1a2238;border-color:#fff;box-shadow:0 0 10px rgba(255,209,102,.85)}
+
+#album,#done,#start{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:rgba(6,10,22,.55);padding:16px}
+#album[hidden],#done[hidden]{display:none}
+.box{width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:rgba(14,22,40,.95);border:1px solid var(--line);border-radius:24px;padding:18px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#album header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+#album h2{margin:0;font-size:22px}
+#albumCount{color:var(--accent);font-weight:700;flex:1}
+.x{width:40px;height:40px;border-radius:50%;padding:0;font-size:18px}
+#albumGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:18px;background:rgba(255,255,255,.06);border:2px dashed rgba(255,255,255,.18)}
+.cell .e{font-size:44px;line-height:1.1}
+.cell .e.q{opacity:.5;font-size:34px;line-height:1.4}
+.cell .n{font-weight:700;font-size:14px;color:var(--muted)}
+.cell.ok{background:rgba(255,209,102,.14);border:2px solid rgba(255,209,102,.6)}
+.cell.ok .n{color:#fff}
+#album footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+.link{background:none;border:none;color:var(--muted);text-decoration:underline;padding:4px}
+#start{background:linear-gradient(180deg,rgba(10,16,32,.35),rgba(10,16,32,.8));transition:opacity .4s}
+#start.hide{opacity:0;pointer-events:none}
+#start .box,#done .box{text-align:center;max-width:460px}
+.big{font-size:52px;line-height:1.2}
+#start h1,#done h2{margin:6px 0 8px;font-size:28px;font-weight:800;color:var(--accent)}
+#start p,#done p{margin:0 0 16px;color:#dbe4f5}
+.go{font-size:22px;font-weight:800;padding:14px 38px;border-radius:999px;background:#3ddc97;color:#08321f;border:none;box-shadow:0 6px 0 #22915f}
+.go:active{transform:translateY(3px);box-shadow:0 3px 0 #22915f}
+#start .keys{margin:16px 0 0;font-size:12px;color:var(--muted)}
+#musicBox{position:fixed;left:-9999px;top:0;width:200px;height:120px;overflow:hidden;pointer-events:none;opacity:0}
+
+@media (max-width:520px){
+  #touchUI{padding:0 10px max(12px,env(safe-area-inset-bottom))}
+  #joy{width:164px;height:164px}#joyBase{width:132px;height:132px}#joyKnob{width:56px;height:56px;margin:-28px 0 0 -28px}
+  .gearBtn{--r:96px;width:36px;height:36px;margin:-18px 0 0 -18px;font-size:15px}
+  #touchUI .tl{flex-direction:column;gap:10px}
+  #touchUI .tl button{width:62px;height:62px;font-size:25px}
+  .spd b{font-size:36px}
+  #topbar{gap:6px;right:8px}.chip{min-width:40px;height:40px;font-size:16px;padding:0 8px}
+  #card .ce{font-size:50px}#card b{font-size:22px}#card p{font-size:14px}
+  #toast{bottom:calc(240px + env(safe-area-inset-bottom))}
+}
+@media (orientation:landscape) and (max-height:430px){
+  #joy{width:150px;height:150px}#joyBase{width:124px;height:124px}#joyKnob{width:52px;height:52px;margin:-26px 0 0 -26px}
+  .gearBtn{--r:90px;width:34px;height:34px;margin:-17px 0 0 -17px;font-size:14px}
+  #card{top:12px;width:min(400px,calc(100vw - 340px))}
+  #toast{bottom:20px}
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kebun Binatang Keliling — Safari 3D</title>
+<meta name="description" content="Setir mobil safari keliling kebun binatang 3D. Dekati hewan, dengarkan suaranya, dan kumpulkan semuanya di album.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232e7d32'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=1">
+<script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;window.requestAnimationFrame=function(){return 0};try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="loading">🦒 Memuat kebun binatang…</div>
+
+<div id="hud">
+  <div class="spd"><b id="speed">0</b><small>km/j</small></div>
+  <div class="sub"><span id="gearTxt">Gigi 2</span> · <span id="count">🐾 0/12</span></div>
+</div>
+<div id="topbar">
+  <a class="chip" href="https://yusufkalpika.github.io/" title="Kembali ke daftar game">🏠</a>
+  <button id="btnAlbum" class="chip" title="Album hewan (B)">📖</button>
+  <button id="btnCam" class="chip" title="Ganti kamera (C)">📷</button>
+  <button id="btnMute" class="chip" title="Suara (M)">🔊</button>
+  <button id="btnMusic" class="chip" title="Musik">🎵</button>
+</div>
+<div id="toast"></div>
+
+<div id="card" role="status" aria-live="polite">
+  <div class="ce" id="cardEmoji"></div>
+  <div class="ct"><b id="cardName"></b><span id="cardNew" hidden>Baru! 🎉</span><p id="cardText"></p></div>
+</div>
+
+<div id="touchUI">
+  <div class="tl"><button id="tHorn" title="Klakson (H)">📯</button><button id="tBrake" title="Rem">🛑</button></div>
+  <div class="tr"><div id="joy" aria-label="Joystick"><div id="joyBase"><i class="jm up">▲</i><i class="jm dn">▼</i><i class="jm lf">◀</i><i class="jm rt">▶</i><div id="joyKnob"></div></div></div></div>
+</div>
+
+<div id="album" hidden>
+  <div class="box">
+    <header><h2>📖 Album Hewan</h2><span id="albumCount"></span><button id="closeAlbum" class="x" aria-label="Tutup">✕</button></header>
+    <div id="albumGrid"></div>
+    <footer><span>Ketuk hewan untuk mendengar suaranya lagi.</span><button id="resetAlbum" class="link">Mulai ulang album</button></footer>
+  </div>
+</div>
+
+<div id="done" hidden>
+  <div class="box"><div class="big">🏆</div><h2>Hebat!</h2><p>Kamu sudah bertemu semua hewan di kebun binatang.</p><button id="doneOk" class="go">Lanjut jalan-jalan</button></div>
+</div>
+
+<div id="start">
+  <div class="box">
+    <div class="big">🚙🦒🐘🦁</div>
+    <h1>Kebun Binatang Keliling</h1>
+    <p>Setir mobil safari, dekati hewan, lalu dengarkan suara dan namanya. Ikuti panah kuning untuk mencari hewan yang belum ketemu.</p>
+    <button id="btnStart" class="go">▶ Mulai</button>
+    <p class="keys">Keyboard: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau panah · <kbd>1</kbd>–<kbd>4</kbd> gigi · <kbd>H</kbd> klakson · <kbd>C</kbd> kamera · <kbd>B</kbd> album</p>
+  </div>
+</div>
+<div id="musicBox"><div id="ytplayer"></div></div>
+
+<script>
+window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
+</script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
