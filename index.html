@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://main.tumbuhtahu.com/icons/bagikan.png?v=3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232e7d32'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle'%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/core/font/nunito.css?v=1">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="stylesheet" href="/core/tampilan.css?v=5">
 <script src="/core/kualitas.js?v=4"></script>
 <script>(function(){function go(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||!/^https?:/.test(a.href))return;e.preventDefault();e.stopPropagation();if(go.d)return;go.d=1;window.requestAnimationFrame=function(){return 0};try{document.body.style.opacity='.35'}catch(_){}setTimeout(function(){location.assign(a.href)},20)}document.addEventListener('click',go,true);document.addEventListener('touchend',function(e){if(e.target.closest&&e.target.closest('a.chip'))go(e)},{capture:true,passive:false})})();</script>
@@ -42,7 +42,7 @@
 </div>
 
 <div id="touchUI">
-  <div class="tl"><button id="tHorn" title="Klakson (H)">📯</button><button id="tBrake" title="Rem">🛑</button></div>
+  <div class="tl"><button id="tHorn" title="Klakson (H)">📯</button><button id="tBrake" title="Rem">🛑</button><button id="tAuto" type="button" aria-label="Jalan sendiri" aria-pressed="true"><i>🚙</i><span>Jalan sendiri</span></button></div>
   <div class="tr"><div id="joy" aria-label="Joystick"><div id="joyBase"><i class="jm up">▲</i><i class="jm dn">▼</i><i class="jm lf">◀</i><i class="jm rt">▶</i><div id="joyKnob"></div></div></div></div>
 </div>
 
@@ -62,7 +62,7 @@
   <div class="box">
     <div class="big">🚙🦒🐘🦁</div>
     <h1>Kebun Binatang Keliling</h1>
-    <p>Setir mobil safari, dekati hewan, lalu dengarkan suara dan namanya. Ikuti panah kuning untuk mencari hewan yang belum ketemu.</p>
+    <p>Mobilnya bisa jalan sendiri dan berhenti di tiap hewan. Mau menyetir? Pegang joystick, lalu ikuti panah kuning.</p>
     <button id="btnStart" class="go">▶ Mulai</button>
     <p class="keys">Keyboard: <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau panah · <kbd>1</kbd>–<kbd>4</kbd> gigi · <kbd>H</kbd> klakson · <kbd>C</kbd> kamera · <kbd>B</kbd> album</p>
   </div>
@@ -72,7 +72,7 @@
 <script>
 window.addEventListener('error',function(e){if(!e.filename||e.filename.indexOf('app.js')<0)return;var l=document.getElementById('loading');if(l){l.classList.remove('hide');l.style.pointerEvents='auto';l.innerHTML='Gagal memuat game.<br><small>'+(e.message||'error')+'<br>Pastikan browser mendukung WebGL.</small>';}});
 </script>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 <script src="/core/config.js"></script>
 <script src="/core/tumbuhtahu-core.js?v=1.6.2"></script>
 <script src="/core/eco-lite.js?v=1" data-game="safari" data-reward="hewan_baru"></script>

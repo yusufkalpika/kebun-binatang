@@ -94,3 +94,8 @@ a.chip{touch-action:manipulation;pointer-events:auto}
 /* ===== Tampilan HP (15 Des): panel, peta & tombol diperkecil ===== */
 
 
+
+/* Jalan sendiri: tombol lebar dengan tulisan, menyala saat aktif */
+html body #touchUI #tAuto{width:auto!important;min-width:56px;border-radius:28px!important;padding:0 16px 0 12px!important;display:flex;align-items:center;gap:8px;white-space:nowrap}
+#tAuto i{font-style:normal;font-size:24px}#tAuto span{font-weight:800;font-size:15px}
+html body #touchUI #tAuto.nyala{background:#ffd166!important;color:#3a2a00!important;border-color:#fff!important}
